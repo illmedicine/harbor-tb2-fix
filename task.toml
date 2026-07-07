@@ -1,0 +1,24 @@
+artifacts = ["report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an access log into a small JSON report."
+
+[verifier]
+timeout_sec = 60
+
+[metadata]
+category = "software_engineering"
+subcategory = "data_processing"
+task_objective = "data_transformation"
+artifact_type = "json"
+expert_time_estimate_hours = 0.5
+model_tested = "claude-3-5-sonnet"
+agent_tested = "harbor-baseline"
+difficulty_explanation = "A straightforward everyday software engineering task requiring basic string parsing, aggregation, and JSON file writing."
+solution_explanation = "The agent reads access.log, aggregates the requested metrics (e.g., status codes, IPs), and outputs a structured report.json."
+verification_explanation = "The verifier reads the generated report.json, compares its aggregate values against the ground truth, and writes the results to /logs/verifier/reward.txt and ctrf.json."
+
+[environment]
+allow_internet = false
+mcp_servers = []
